@@ -2,13 +2,15 @@
 
 ![Sensor Playground](images/playground.webp "Sensor Playground")
 
+
 Companion firmware for the **Sensor Playground** app: ready-to-flash Arduino
 sketches for the **ESP32** and equivalent Python scripts for **Raspberry Pi**
 class single-board computers, turning a sensor and a board into a node the app
 discovers and reads over your own network — no cloud, no account.
 
-[![Get it on Google Play](https://img.shields.io/badge/Google_Play-Download-414141?logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=app.flutterdev.sensortester)
+[![Get it on Google Play](https://img.shields.io/badge/Google_Play-Download-01875F?style=flat&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=app.flutterdev.sensortester)
 [![Get it on the App Store](https://img.shields.io/badge/App_Store-Download-0D96F6?style=flat&logo=app-store&logoColor=white)](https://apps.apple.com/us/app/sensor-playground/id6778514035)
+[![Get it from Microsoft](https://img.shields.io/badge/Microsoft%20Store-Download-0078D4?style=flat&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGgxMS40djExLjRIMHpNMTIuNiAwSDI0djExLjRIMTIuNnpNMCAxMi42aDExLjRWMjRIMHpNMTIuNiAxMi42SDI0VjI0SDEyLjZ6Ii8%2BPC9zdmc%2B)](https://apps.microsoft.com/detail/9P43PRXD9RXB)
 [![Licence: MIT](https://img.shields.io/badge/Licence-MIT-green)](LICENSE)
 
 Every supported sensor exists in **two parallel implementations** — one Arduino
