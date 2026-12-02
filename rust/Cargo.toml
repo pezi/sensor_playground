@@ -3,7 +3,7 @@ resolver = "2"
 members = [
     "common", "aht20", "air530", "at24c128", "bme280",
     "bme680", "bmp085", "chirp", "cozir", "dht11", "dht22",
-    "digital_contact", "imu10dof", "isl29125", "led", "light",
+    "digital_contact", "imu10dof", "ir_remote", "isl29125", "led", "light",
     "mcp9808", "mlx90615", "mma7660", "moisture", "mpu6050",
     "nfctag", "paj7620", "ppd42ns", "relay", "rfid", "rotary_angle",
     "scd30", "sgp30", "si1145", "sht11", "sht31",

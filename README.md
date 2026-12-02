@@ -83,7 +83,7 @@ Nodes come in five flavours, and the app opens a different screen for each:
 |------|-----------|---------|
 | **Pollable** | App requests a reading (HTTPS every 3 s, or BLE read/notify at 1 Hz) | Environment, light, optical, soil moisture, GPS, dust |
 | **Streaming** | Node pushes continuously (WebSocket or BLE notify, every 250 ms) | IMU 10DOF, MMA7660, MPU6050 |
-| **Event push** | Node sends one message per event | PAJ7620 gesture, VL53L0X and ultrasonic distance, 125KHz RFID reader, NFC tag content, contact sensors, rotary angle |
+| **Event push** | Node sends one message per event | PAJ7620 gesture, VL53L0X and ultrasonic distance, 125KHz RFID reader, NFC tag content, infrared remote keys, contact sensors, rotary angle |
 | **Display** | Reverse direction — the **app** sends bitmaps to the node | SSD1306 OLED |
 | **Actuator** | Both directions — the app commands it, the node reports the result | LED (+ optional local button), TM1637 4-digit clock, Grove speaker, Grove SPDT relay, AT24C128 EEPROM |
 
@@ -95,7 +95,7 @@ hardware attached, so you can exercise the app before wiring anything up.
 
 ## Supported sensors
 
-38 sensors, one display, one EEPROM, four actuators and the ESP32-CAM
+39 sensors, one display, one EEPROM, four actuators and the ESP32-CAM
 camera — each available for both platforms (the ESP32-CAM is naturally
 ESP32-only).
 
@@ -157,6 +157,7 @@ off with the probe in dry air and in a glass of water.
 | Grove Ultrasonic Ranger | Distance (echo time, 20–3500 mm) | Digital (single SIG pin) |
 | Grove 125KHz RFID Reader | EM4100 tag id (5-byte hex) | Serial |
 | Grove NFC Tag (M24LR64E) | NDEF content written over RF (text/URI/data) | I²C |
+| Grove Infrared Receiver | Remote-control keys (NEC: direction cross + OK, repeat flag, raw code) | Digital |
 | Button, Hall, Magnetic switch, PIR, Vibration, Line Finder | Active / inactive | Digital |
 | Grove Rotary Angle Sensor | Knob position (raw ADC + angle) | Analog |
 
@@ -166,6 +167,13 @@ The Line Finder is an infrared reflectance detector that sees a dark line
 against a bright surface; its output polarity differs between board revisions,
 so check it against the app and flip the active-low flag if the two states come
 out swapped.
+
+The infrared receiver node turns a TV-style remote into an input device: it
+pushes `{"key","repeat","protocol","address","command"}` per received frame,
+naming the direction cross and OK of the remotes in its key table (FriendlyARM
+and LG TV by default) and sending every other key as `"unknown"` with its raw
+code, so any NEC remote can be added. In the app the direction keys move a
+block and OK changes its color.
 
 The rotary angle sensor pushes its **ADC full-scale value with every reading**
 (`adcMax`), because the converter's width belongs to the board and not to the
@@ -249,7 +257,7 @@ commands. Start there for the sensor you actually own.
 ## Language ports (Go, Node.js, Rust) — experimental
 
 The `go/`, `nodejs/` and `rust/` folders hold ports of **every** Python node —
-all 39 of them — speaking the identical wire protocol. The app cannot tell
+all 40 of them — speaking the identical wire protocol. The app cannot tell
 them apart either. Like `python/`, each language keeps its shared transports in
 a `common/` sibling, and every node folder has its own README.
 
@@ -272,7 +280,7 @@ The three ports are also not equivalent in reach:
 |---|---|---|---|
 | Wi-Fi (REST / WebSocket + UDP discovery) | yes | yes | yes |
 | BLE GATT | — | — | yes |
-| Timing-critical GPIO (dht11, dht22, sht11, ppd42ns, ultrasonic, tm1637, speaker) | yes | emulation only | yes |
+| Timing-critical GPIO (dht11, dht22, sht11, ppd42ns, ultrasonic, ir_remote, tm1637, speaker) | yes | emulation only | yes |
 | Arduino-based hats (`"nano"`, `"grovePlus"`) | — | — | — |
 
 Go and Node.js print a warning and fall back to Wi-Fi when a config asks for

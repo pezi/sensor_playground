@@ -51,6 +51,13 @@ func requestLine(chipPath string, offset uint32, flags uint64, consumer string) 
 	copy(req[consumerOffset:consumerOffset+31], consumer)
 	binary.LittleEndian.PutUint64(req[configFlagsOffset:], flags)
 	binary.LittleEndian.PutUint32(req[numLinesOffset:], 1)
+	if flags&(flagEdgeRising|flagEdgeFalling) != 0 {
+		// event_buffer_size follows num_lines. The kernel default is 16
+		// events per line, less than one infrared frame (68 edges in
+		// 67 ms): a reader descheduled for a few milliseconds would lose
+		// edges.
+		binary.LittleEndian.PutUint32(req[numLinesOffset+4:], eventBufferSize)
+	}
 
 	if _, _, errno := unix.Syscall(unix.SYS_IOCTL, chip.Fd(), gpioV2GetLineIoctl,
 		uintptr(unsafe.Pointer(&req[0]))); errno != 0 {
@@ -121,6 +128,9 @@ const (
 	flagEdgeFalling = 1 << 11
 
 	gpioV2LineEventSize = 48 // struct gpio_v2_line_event
+
+	// Edge events the kernel queues per line before dropping the oldest.
+	eventBufferSize = 256
 )
 
 // GpioEvent is one edge event with the kernel's timestamp — microsecond

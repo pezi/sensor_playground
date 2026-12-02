@@ -1,0 +1,13 @@
+{
+  "api_key": "your-sensor-api-key",
+  "hostname": "",
+  "sensor_name": "IR_REMOTE",
+  "gpio_chip": "/dev/gpiochip0",
+  "pin": 5,
+  "remotes": [
+    { "name": "FriendlyARM", "address": 59, "up": 13, "down": 21, "left": 16, "right": 18, "ok": 17 },
+    { "name": "LG TV", "address": 4, "up": 64, "down": 65, "left": 7, "right": 6, "ok": 68 }
+  ],
+  "transport": "wifi",
+  "emulation": false
+}
